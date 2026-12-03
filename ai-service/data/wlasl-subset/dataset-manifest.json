@@ -1,0 +1,20 @@
+{
+  "dataset": "WLASL v0.3",
+  "source": "https://github.com/dxli94/WLASL",
+  "license": "C-UDA-1.0; academic/computational use only; no commercial use",
+  "labels": {
+    "hello": {
+      "downloaded_samples": 6,
+      "signer_count": 6
+    },
+    "no": {
+      "downloaded_samples": 12,
+      "signer_count": 10
+    },
+    "yes": {
+      "downloaded_samples": 13,
+      "signer_count": 11
+    }
+  },
+  "download_failures": 26
+}

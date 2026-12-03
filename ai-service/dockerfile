@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY requirements.txt ./
+RUN python -m pip install --upgrade pip setuptools==70.3.0 wheel \
+ && python -m pip install --no-cache-dir torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu \
+ && python -m pip install --no-build-isolation --no-cache-dir -r requirements.txt
+COPY app ./app
+COPY train_asl.py prepare_asl_landmarks.py ./
+EXPOSE 8000
+CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","8000"]
